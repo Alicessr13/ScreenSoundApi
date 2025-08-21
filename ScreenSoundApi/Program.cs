@@ -1,4 +1,5 @@
 ﻿using System.Text.Json;
+using ScreenSoundApi.Filters;
 using ScreenSoundApi.Models;
 
 internal class Program
@@ -14,11 +15,24 @@ internal class Program
                 //Console.WriteLine(resposta);
                 
                 var musicas = JsonSerializer.Deserialize<List<Music>>(resposta);
+                
                 //Console.WriteLine($"Quantidade de musicas: {musicas.Count}");
-                foreach (var musica in musicas)
+                /*foreach (var musica in musicas)
                 {
                     musica.ExibirDetalhesDaMusica();
-                }
+                }*/
+                
+                //Generos musicais
+                LinqFilter.FiltrarTodosOsGenerosMusicais(musicas);
+                
+                //Artistas ordenados
+                LinqFilter.ExibirListaDeArtistasOrdenados(musicas, Order.Descending);
+                
+                //Artista por genero musical
+                LinqFilter.FiltrarArtistasPorGeneroMusical(musicas, "rock");
+                
+                //Musicas filtradas pelo artista
+                LinqFilter.FiltrarMusicasDeUmArtistas(musicas, "Coldplay");
             }
             catch (Exception e)
             {
