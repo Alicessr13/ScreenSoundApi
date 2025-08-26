@@ -47,4 +47,14 @@ public class LinqFilter
             Console.WriteLine(musica.Nome);
         }
     }
+
+    public static void FiltrarMusicasPelaTonalidade(List<Music> musicas,  string tonalidade)
+    {
+        var musicasRetornadas = musicas.Where(musica => musica.Key.Equals(tonalidade)).ToList();
+        Console.WriteLine($"Musicas retornadas para tonalidade {tonalidade}:");
+        foreach (var musica in musicasRetornadas)
+        {
+            Console.WriteLine($"- {musica.Nome}");
+        }
+    }
 }

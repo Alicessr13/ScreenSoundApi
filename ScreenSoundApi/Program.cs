@@ -22,17 +22,33 @@ internal class Program
                     musica.ExibirDetalhesDaMusica();
                 }*/
                 
+                //musicas[4].ExibirDetalhesDaMusica();
+                
                 //Generos musicais
-                LinqFilter.FiltrarTodosOsGenerosMusicais(musicas);
+                //LinqFilter.FiltrarTodosOsGenerosMusicais(musicas);
                 
                 //Artistas ordenados
-                LinqFilter.ExibirListaDeArtistasOrdenados(musicas, Order.Descending);
+                //LinqFilter.ExibirListaDeArtistasOrdenados(musicas, Order.Descending);
                 
                 //Artista por genero musical
-                LinqFilter.FiltrarArtistasPorGeneroMusical(musicas, "rock");
+                //LinqFilter.FiltrarArtistasPorGeneroMusical(musicas, "rock");
                 
                 //Musicas filtradas pelo artista
-                LinqFilter.FiltrarMusicasDeUmArtistas(musicas, "Coldplay");
+                //LinqFilter.FiltrarMusicasDeUmArtistas(musicas, "Coldplay");
+                
+                //Musicas filtradas pela tonalidade
+                LinqFilter.FiltrarMusicasPelaTonalidade(musicas, "C#");
+                
+                var musicasFavoritasDaAlice = new FavoriteMusic("Alice");
+                musicasFavoritasDaAlice.AdicionarMusica(musicas[1467]);
+                musicasFavoritasDaAlice.AdicionarMusica(musicas[15]);
+                musicasFavoritasDaAlice.AdicionarMusica(musicas[20]);
+                musicasFavoritasDaAlice.AdicionarMusica(musicas[25]);
+                musicasFavoritasDaAlice.AdicionarMusica(musicas[30]);
+                
+                musicasFavoritasDaAlice.ExibirMusicasFavoritas();
+                
+                musicasFavoritasDaAlice.GerarArquivoJson();
             }
             catch (Exception e)
             {
